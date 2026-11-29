@@ -1,0 +1,236 @@
+/* App.css — keep empty; all styles are in index.css + component CSS */
+/* APP LAYOUT */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.bookings-page {
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+.bookings-page h1 {
+  font-size: 30px;
+  margin-bottom: 28px;
+}
+
+
+/* SPLASH SCREEN */
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  background: #07070b;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  animation: splashExit 0.7s ease 1.9s forwards;
+}
+
+.splash-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  background: radial-gradient(
+    circle,
+    rgba(229,9,20,0.18),
+    transparent 70%
+  );
+
+  filter: blur(40px);
+
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 2;
+
+  text-align: center;
+
+  animation: logoReveal 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.splash-logo {
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 950;
+  letter-spacing: -4px;
+  color: white;
+
+  text-shadow: 0 0 35px rgba(255,255,255,0.08);
+}
+
+.splash-logo span {
+  color: #f3123c;
+}
+
+.splash-line {
+  width: 0;
+  height: 2px;
+
+  margin: 16px auto;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f3123c,
+    #ff667e,
+    transparent
+  );
+
+  box-shadow: 0 0 18px #f3123c;
+
+  animation: lineReveal 0.9s ease 0.5s forwards;
+}
+
+.splash-tagline {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #aaa;
+
+  opacity: 0;
+
+  animation: taglineReveal 0.7s ease 0.8s forwards;
+}
+
+.splash-bottom {
+  position: absolute;
+  bottom: 38px;
+
+  color: #555;
+  font-size: 9px;
+  letter-spacing: 4px;
+
+  opacity: 0;
+
+  animation: taglineReveal 0.7s ease 1.1s forwards;
+}
+
+
+/* ROUTE TRANSITION */
+
+.route-transition {
+  width: 100%;
+
+  animation: pageReveal 0.55s cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* ANIMATIONS */
+
+@keyframes logoReveal {
+
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+    filter: blur(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+}
+
+@keyframes lineReveal {
+
+  to {
+    width: 100%;
+  }
+
+}
+
+@keyframes taglineReveal {
+
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@keyframes glowPulse {
+
+  from {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+
+}
+
+@keyframes splashExit {
+
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    pointer-events: none;
+  }
+
+}
+
+@keyframes pageReveal {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+
+  .splash-logo {
+    letter-spacing: -2px;
+  }
+
+  .splash-tagline {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .splash-bottom {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+}

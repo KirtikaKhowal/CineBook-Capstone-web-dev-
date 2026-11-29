@@ -1,0 +1,185 @@
+.profile-page {
+  flex: 1;
+  padding: 32px 0 80px;
+}
+
+.profile-heading {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Card */
+.profile-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: calc(var(--navbar-height) + 24px);
+}
+
+.profile-avatar-wrap { margin-bottom: 4px; }
+
+.profile-avatar {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  margin: 0 auto;
+}
+
+.profile-name { font-size: 20px; font-weight: 800; }
+.profile-email {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.profile-edit-btn {
+  width: 100%;
+  font-size: 13px;
+}
+
+.profile-edit-form { width: 100%; }
+.profile-name-input {
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-hover);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 14px;
+  text-align: center;
+}
+.profile-name-input:focus { border-color: var(--accent); }
+
+.profile-logout-btn {
+  width: 100%;
+  color: var(--error);
+  font-size: 13px;
+  margin-top: 8px;
+}
+.profile-logout-btn:hover { background: rgba(239,68,68,0.08); }
+
+/* Bookings section */
+.profile-bookings .section-title { margin-bottom: 20px; }
+
+.bookings-list { display: flex; flex-direction: column; gap: 14px; }
+
+/* Booking history card */
+.booking-history-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  transition: var(--transition);
+}
+
+.booking-history-card:hover { border-color: var(--border-hover); }
+.booking-history-card.cancelled { opacity: 0.55; }
+
+.bhc-left { display: flex; gap: 16px; align-items: flex-start; flex: 1; }
+
+.bhc-poster {
+  width: 48px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.bhc-info { flex: 1; }
+
+.bhc-movie { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+
+.bhc-venue {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.bhc-meta-row {
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  align-items: center;
+}
+.bhc-meta-row span { display: flex; align-items: center; gap: 4px; }
+
+.bhc-seats { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.bhc-ref {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: monospace;
+}
+
+.bhc-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bhc-amount { font-size: 18px; font-weight: 800; }
+
+.bhc-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+.bhc-status.confirmed { background: rgba(34,197,94,0.15); color: var(--success); }
+.bhc-status.cancelled { background: rgba(239,68,68,0.12); color: var(--error); }
+
+.bhc-cancel-btn { font-size: 12px; padding: 6px 14px; }
+.bhc-demo { font-size: 10px; color: var(--text-muted); font-style: italic; }
+
+.booking-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-card { position: static; }
+}
+
+@media (max-width: 600px) {
+  .booking-history-card { flex-direction: column; }
+  .bhc-right { flex-direction: row; align-items: center; flex-wrap: wrap; }
+}
