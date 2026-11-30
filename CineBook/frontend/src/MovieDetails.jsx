@@ -10,7 +10,7 @@ function MovieDetails() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/api/tmdb/${id}`)
+    axios.get(`${import.meta.env.VITE_API_URL}/api/tmdb/${id}`)
       .then((response) => {
         setMovie(response.data);
         setLoading(false);

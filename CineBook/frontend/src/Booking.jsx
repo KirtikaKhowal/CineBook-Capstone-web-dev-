@@ -26,7 +26,7 @@ function Booking() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/anakin/showtimes",
+        `${import.meta.env.VITE_API_URL}/api/anakin/showtimes`,
         {
           event_code: eventCode,
           region_code: regionCode,
